@@ -1,0 +1,17 @@
+# Configuració de Netlify per a El Racó d'en Titole.
+# - Publica la web (arrels del projecte).
+# - /api/feed -> funció que fa de pont per als feeds RSS.
+
+[build]
+  publish = "."
+  command = ""
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/feed"
+  to = "/.netlify/functions/feed"
+  status = 200
+  force = true
