@@ -1,0 +1,7 @@
+# Brossa del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporals
+*.log

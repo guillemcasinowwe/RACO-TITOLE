@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Racó d'en Titole</title>
+  <meta name="description" content="Tota l'actualitat del FC Barcelona i el seu entorn, en un sol lloc." />
+  <meta name="theme-color" content="#004D98" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="crest.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== ACCESO ===== -->
+  <div id="login-screen" class="login-screen" hidden>
+    <div class="senyera-bar"></div>
+    <div class="login-card">
+      <img class="crest-img crest-lg" src="crest.svg" alt="Escudo del FC Barcelona" />
+      <h1 id="login-title">El Racó d'en Titole</h1>
+      <p class="login-sub">Espai privat · accés restringit</p>
+      <form id="login-form">
+        <input id="login-input" type="password" placeholder="Contrasenya" autocomplete="current-password" aria-label="Contrasenya" />
+        <button type="submit">Entra</button>
+        <p id="login-error" class="login-error" hidden>Contrasenya incorrecta. Torna-ho a provar.</p>
+      </form>
+      <p class="login-foot">Força Barça · Més que un club</p>
+    </div>
+  </div>
+
+  <!-- ===== SALUTACIÓ ===== -->
+  <div id="welcome-toast" class="welcome-toast" hidden>
+    <img class="welcome-crest" src="crest.svg" alt="" />
+    <div class="welcome-text">
+      <strong id="welcome-line1">Bon dia, Titole!</strong>
+      <span id="welcome-line2">Visca el Barça i visca Catalunya!</span>
+    </div>
+  </div>
+
+  <!-- ===== APP ===== -->
+  <div id="app" class="app" hidden>
+
+    <header class="site-header">
+      <div class="senyera-bar"></div>
+      <div class="header-inner">
+        <button class="brand" id="brand-home" title="Inicio">
+          <img class="crest-img" src="crest.svg" alt="" />
+          <span class="brand-text">
+            <span id="brand-title" class="brand-title">El Racó d'en Titole</span>
+            <span id="brand-sub" class="brand-sub">Tota l'actualitat del FC Barcelona i el seu entorn</span>
+          </span>
+        </button>
+
+        <div class="header-actions">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="search-input" type="search" placeholder="Cerca…" aria-label="Cerca" />
+          </div>
+          <button id="theme-btn" class="icon-btn" title="Mode clar/fosc" aria-label="Tema">☾</button>
+          <button id="refresh-btn" class="icon-btn" title="Actualitza" aria-label="Actualitza">⟳</button>
+          <button id="logout-btn" class="icon-btn" title="Surt" aria-label="Surt" hidden>⎋</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Cinta d'última hora -->
+    <div id="ticker" class="ticker" hidden>
+      <span class="ticker-label">Última hora</span>
+      <div class="ticker-viewport"><div class="ticker-track" id="ticker-track"></div></div>
+    </div>
+
+    <div class="layout">
+    <aside class="sidebar">
+      <div id="match-widget" class="match-widget" hidden></div>
+      <nav class="shelves-nav" id="shelves-nav" aria-label="Seccions"></nav>
+    </aside>
+
+    <main class="content">
+      <div class="content-head">
+        <h2 id="section-title">Portada</h2>
+        <span id="status-line" class="status-line"></span>
+      </div>
+
+      <!-- Vista de noticias -->
+      <div id="news-view">
+        <div id="source-filter" class="source-filter" hidden></div>
+        <div id="hero" class="hero" hidden></div>
+        <div id="grid" class="grid" aria-live="polite"></div>
+        <div id="load-more-wrap" class="load-more-wrap" hidden>
+          <button id="load-more" class="load-more-btn">Veure més notícies</button>
+        </div>
+      </div>
+
+      <!-- Vista d'El Chiringuito -->
+      <div id="chiri-view" hidden></div>
+
+      <!-- Vista de ràdio -->
+      <div id="radio-view" hidden>
+        <p class="view-intro">Els programes i podcasts més escoltats per l'afició culer. Prem per escoltar en directe o anar a la web del programa.</p>
+        <div id="radio-grid" class="radio-grid"></div>
+      </div>
+
+      <!-- Vista de veus (X/Twitter) -->
+      <div id="voces-view" hidden>
+        <p class="view-intro">Periodistes i mitjans de confiança per seguir l'última hora del Barça. Tria una veu per veure les seves piulades.</p>
+        <div class="voces-cols">
+          <div id="voces-embed" class="voces-embed"></div>
+          <aside id="voces-list" class="voces-list"></aside>
+        </div>
+      </div>
+
+      <div id="empty" class="empty-state" hidden>
+      <img class="crest-img" src="crest.svg" alt="" style="width:64px;height:auto;margin:0 auto 14px;opacity:.45;display:block" />
+        <p id="empty-text">No hi ha notícies per mostrar.</p>
+        <button id="empty-retry" class="ghost-btn">Torna-ho a provar</button>
+      </div>
+    </main>
+    </div>
+
+    <footer class="site-footer">
+      <span>El Racó d'en Titole · Fet amb orgull culer</span>
+      <span class="dot">·</span>
+      <span>Les notícies enllacen als seus mitjans originals</span>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
