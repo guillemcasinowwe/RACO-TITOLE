@@ -10,7 +10,7 @@ window.BARCA_CONFIG = {
   /* === ACCÉS PRIVAT ======================================
      Contrasenya per entrar. Canvia-la per la que vulguis.
      Per treure-la del tot: requireLogin: false              */
-  requireLogin: true,
+  requireLogin: false,
   password: "titole",
 
   /* === IDENTITAT ========================================= */

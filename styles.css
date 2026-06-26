@@ -42,6 +42,9 @@ html[data-theme="dark"] {
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { max-width: 100%; overflow-x: hidden; }
+img { max-width: 100%; height: auto; }
 body {
   background: var(--bg);
   color: var(--ink);
@@ -249,7 +252,7 @@ html[data-theme="dark"] .mw-score { color: #ff6aa0; }
 .hero { margin-bottom: 20px; }
 .hero-card { flex-direction: row; }
 .hero-card .card-link { flex-direction: row; }
-.hero-card .card-media.big { width: 56%; min-height: 340px; aspect-ratio: auto; }
+.hero-card .card-media.big { width: 56%; }
 .hero-card .card-body { flex: 1; padding: 30px 32px; justify-content: center; }
 .hero-card .card-title { font-size: 2rem; -webkit-line-clamp: 4; }
 .hero-card .card-snippet { font-size: 1.05rem; -webkit-line-clamp: 4; }
@@ -272,18 +275,25 @@ html[data-theme="dark"] .mw-score { color: #ff6aa0; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); border-color: transparent; }
-.card-link { display: flex; flex-direction: column; text-decoration: none; color: inherit; height: 100%; }
+.card-link { display: flex; flex-direction: column; text-decoration: none; color: inherit; height: 100%; min-width: 0; }
 
 .card-media {
-  position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden;
+  position: relative; width: 100%; height: 0; padding-top: 56.25%; overflow: hidden; flex: 0 0 auto;
   background: linear-gradient(135deg, var(--blau-dark), var(--grana-dark));
 }
-.card-photo { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.card-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none;
+  object-fit: cover; object-position: center; display: block; transition: transform .4s ease;
+}
 .card:hover .card-photo { transform: scale(1.05); }
 
 /* Tarjeta sin foto: escudo discreto + nombre del diario centrado */
-.card-media.noimg { display: grid; place-items: center; }
-.noimg-fill { display: none; flex-direction: column; align-items: center; gap: 8px; padding: 12px; text-align: center; }
+.card-media.noimg { display: block; }
+.noimg-fill {
+  position: absolute; inset: 0;
+  display: none; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; padding: 12px; text-align: center;
+}
 .card-media.noimg .noimg-fill { display: flex; }
 .card-media.noimg .src-chip { display: none; }
 .ni-crest { width: 40px; height: auto; opacity: .95; filter: drop-shadow(0 3px 8px rgba(0,0,0,.3)); }
@@ -326,7 +336,7 @@ html[data-theme="dark"] .card-meta .read { color: #ff6aa0; }
 
 /* ===== Skeletons ===== */
 .skeleton { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
-.sk-img { width: 100%; aspect-ratio: 16/9; background: var(--line); }
+.sk-img { position: relative; width: 100%; height: 0; padding-top: 56.25%; background: var(--line); }
 .sk-pad { padding: 16px 18px; }
 .sk-line { height: 12px; border-radius: 6px; margin-bottom: 10px;
   background: linear-gradient(90deg, var(--line) 25%, color-mix(in srgb, var(--line) 55%, transparent) 37%, var(--line) 63%);
@@ -496,31 +506,138 @@ html[data-theme="dark"] .src-filter-ic { color: #6db0ff; }
 /* ============================================================
    RESPONSIVO
    ============================================================ */
-@media (max-width: 900px) {
-  .layout { grid-template-columns: 1fr; gap: 0; padding: 12px 16px 0; }
-  .sidebar { position: static; max-height: none; overflow: visible; margin-bottom: 6px; padding-right: 0; }
-  .shelves-nav { flex-direction: row; overflow-x: auto; gap: 8px; padding-bottom: 8px; }
-  .shelves-nav::-webkit-scrollbar { height: 6px; }
-  .shelf-chip { width: auto; flex-shrink: 0; border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: .87rem; white-space: nowrap; }
+
+/* --- Tablet: sidebar pasa a barra horizontal arriba --- */
+@media (max-width: 960px) {
+  .layout { grid-template-columns: 1fr; gap: 0; padding: 14px 16px 0; }
+  .sidebar { position: static; max-height: none; overflow: visible; margin-bottom: 10px; padding-right: 0; }
+  .shelves-nav {
+    flex-direction: row; overflow-x: auto; gap: 8px; padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity;
+  }
+  .shelves-nav::-webkit-scrollbar { height: 5px; }
+  .shelf-chip {
+    width: auto; flex-shrink: 0; border: 1.5px solid var(--line);
+    border-radius: 999px; padding: 9px 15px; font-size: .9rem; white-space: nowrap;
+    scroll-snap-align: start;
+  }
   .shelf-chip.active { border-color: transparent; }
   .nav-divider { display: none; }
-}
-@media (max-width: 860px) {
+
   .hero-card, .hero-card .card-link { flex-direction: column; }
-  .hero-card .card-media.big { width: 100%; min-height: 0; aspect-ratio: 16/9; }
+  .hero-card .card-media.big { width: 100%; }
+  .hero-card .card-body { padding: 22px 22px; }
   .hero-card .card-title { font-size: 1.5rem; }
-}
-@media (max-width: 980px) {
+  .hero-card .card-snippet { font-size: 1rem; }
+
   .chiri-cols, .voces-cols { grid-template-columns: 1fr; }
+  .chiri-side { margin-top: 4px; }
   .chiri-side .tl-wrap { position: static; }
   .voces-list { position: static; flex-direction: row; flex-wrap: wrap; }
-  .voice-row { width: auto; }
+  .voice-row { width: auto; flex: 1 1 200px; }
 }
-@media (max-width: 720px) {
+
+/* --- Móvil: mateix disseny que ordinador, una columna i còmode --- */
+@media (max-width: 640px) {
+  .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    grid-template-areas:
+      "brand theme refresh logout"
+      "search search search search";
+    padding: 11px 14px;
+    gap: 10px 8px;
+    align-items: center;
+  }
+  .brand { grid-area: brand; min-width: 0; gap: 10px; }
+  .header-actions { display: contents; }
+  .search-box { grid-area: search; width: 100%; max-width: none; padding: 11px 16px; }
+  #theme-btn { grid-area: theme; }
+  #refresh-btn { grid-area: refresh; }
+  #logout-btn { grid-area: logout; }
   .brand-sub { display: none; }
-  .brand-title { font-size: 1.05rem; }
-  .search-box { width: 150px; }
-  .grid, .radio-grid { grid-template-columns: 1fr; }
-  .content-head h2 { font-size: 1.35rem; }
-  .chiri-videos { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .brand-title { font-size: 1.05rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .crest-img { width: 34px; }
+  .icon-btn { width: 42px; height: 42px; font-size: 1.15rem; }
+  #search-input { font-size: 16px; }
+
+  .welcome-toast {
+    top: auto; bottom: max(16px, env(safe-area-inset-bottom, 16px));
+    transform: translateX(-50%) translateY(140%);
+    border-radius: 16px; padding: 12px 16px;
+    max-width: calc(100vw - 24px);
+  }
+  .welcome-toast.show { transform: translateX(-50%) translateY(0); }
+  .welcome-text strong { font-size: .95rem; }
+  .welcome-text span { font-size: .84rem; }
+
+  .layout { padding: 10px 12px 0; }
+  .sidebar { margin-bottom: 8px; }
+  .match-widget { padding: 12px 13px; margin-bottom: 10px; }
+  .mw-head { font-size: .88rem; margin-bottom: 8px; }
+  .mw-teams { font-size: .92rem; }
+  .mw-meta { font-size: .74rem; }
+
+  .shelves-nav { gap: 7px; padding-bottom: 6px; }
+  .shelf-chip { padding: 8px 13px; font-size: .86rem; }
+
+  .content { padding: 0 0 36px; }
+  .content-head { flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 14px; }
+  .content-head h2 { font-size: 1.38rem; }
+  .status-line { font-size: .78rem; line-height: 1.35; }
+
+  .source-filter { width: 100%; margin-bottom: 14px; }
+  .src-select-wrap { flex: 1; min-width: 0; }
+  .src-select { width: 100%; max-width: none; }
+
+  .hero { margin-bottom: 14px; }
+  .hero-card .card-link { flex-direction: column; }
+  .hero-card .card-media.big { width: 100%; }
+  .hero-card .card-body { padding: 18px 16px; }
+  .hero-card .card-title { font-size: 1.35rem; -webkit-line-clamp: 4; }
+  .hero-card .card-snippet { font-size: .95rem; -webkit-line-clamp: 3; }
+
+  .grid { grid-template-columns: 1fr; gap: 14px; }
+  .radio-grid { grid-template-columns: 1fr; gap: 12px; }
+
+  .card { width: 100%; max-width: 100%; border-radius: 16px; }
+  .card-body { padding: 14px 15px 15px; }
+  .card-title { font-size: 1.1rem; line-height: 1.32; }
+  .card-snippet { font-size: .9rem; margin-bottom: 12px; -webkit-line-clamp: 3; }
+  .card-meta .read { font-size: .8rem; }
+  .fav-btn { width: 34px; height: 34px; top: 8px; right: 8px; }
+
+  .view-intro { font-size: .92rem; margin: 0 0 16px; }
+
+  .chiri-banner { padding: 18px 16px; margin-bottom: 18px; }
+  .chiri-banner-title { font-size: 1.38rem; }
+  .chiri-banner-sub { font-size: .88rem; }
+  .chiri-videos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .chiri-play { width: 44px; height: 44px; }
+  .chiri-play svg { width: 18px; height: 18px; }
+
+  .voces-list { gap: 8px; }
+  .x-frame { height: 520px; }
+
+  .site-footer { padding: 20px 14px max(36px, env(safe-area-inset-bottom, 36px)); font-size: .8rem; }
+}
+
+/* --- Móviles pequeños --- */
+@media (max-width: 380px) {
+  .header-inner { padding: 10px 12px; }
+  .brand-title { font-size: .98rem; }
+  .crest-img { width: 30px; }
+  .icon-btn { width: 40px; height: 40px; font-size: 1.08rem; }
+  .content-head h2 { font-size: 1.28rem; }
+  .chiri-banner-title { font-size: 1.3rem; }
+  .chiri-videos { gap: 10px; }
+}
+
+/* Sense efectes hover en pantalla tàctil */
+@media (hover: none) {
+  .card:hover { transform: none; box-shadow: var(--shadow); }
+  .card:hover .card-photo { transform: none; }
+  .radio-card:hover { transform: none; }
+  .chiri-card:hover .chiri-thumb { transform: none; }
+  .chiri-card:hover .chiri-thumb img { transform: none; }
 }

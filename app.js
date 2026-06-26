@@ -757,13 +757,17 @@
     });
   }
 
+  const MEDIA_BOX = "position:relative;width:100%;height:0;padding-top:56.25%;overflow:hidden";
+  const MEDIA_IMG = "position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center";
+
   function mediaHtml(it, big) {
     const chip = `<span class="src-chip"><img class="src-favi" src="${favicon(it)}" alt="" onerror="this.style.display='none'">${esc(it.source)}</span>`;
     const fill = `<div class="noimg-fill"><img class="ni-crest" src="crest.svg" alt=""><span class="ni-source">${esc(it.source)}</span></div>`;
+    const cls = "card-media" + (big ? " big" : "");
     if (it.image) {
-      return `<div class="card-media${big ? " big" : ""}"><img class="card-photo" src="${esc(it.image)}" alt="" loading="lazy" onerror="this.closest('.card-media').classList.add('noimg');this.remove();">${fill}${chip}</div>`;
+      return `<div class="${cls}" style="${MEDIA_BOX}"><img class="card-photo" style="${MEDIA_IMG}" src="${esc(it.image)}" alt="" loading="lazy" decoding="async" onerror="this.closest('.card-media').classList.add('noimg');this.remove();">${fill}${chip}</div>`;
     }
-    return `<div class="card-media noimg${big ? " big" : ""}">${fill}${chip}</div>`;
+    return `<div class="${cls} noimg" style="${MEDIA_BOX}">${fill}${chip}</div>`;
   }
 
   function card(it, i) {
@@ -1011,7 +1015,8 @@
     showView(view);
     $("hero").hidden = true; $("hero").innerHTML = "";
     const grid = $("grid"); grid.innerHTML = "";
-    for (let i = 0; i < 9; i++) {
+    const n = window.matchMedia("(max-width: 640px)").matches ? 3 : 6;
+    for (let i = 0; i < n; i++) {
       const d = document.createElement("div");
       d.className = "skeleton";
       d.innerHTML = `<div class="sk-img"></div><div class="sk-pad"><div class="sk-line tall w90"></div><div class="sk-line w70"></div><div class="sk-line w50"></div></div>`;

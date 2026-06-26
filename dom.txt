@@ -1,0 +1,406 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-theme="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>El Rac├│ d'en Titole</title>
+  <meta name="description" content="Tota l'actualitat del FC Barcelona i el seu entorn, en un sol lloc.">
+  <meta name="theme-color" content="#004D98">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="crest.svg">
+  <link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+
+  <!-- ===== ACCESO ===== -->
+  <div id="login-screen" class="login-screen" hidden="">
+    <div class="senyera-bar"></div>
+    <div class="login-card">
+      <img class="crest-img crest-lg" src="crest.svg" alt="Escudo del FC Barcelona">
+      <h1 id="login-title">El Rac├│ d'en Titole</h1>
+      <p class="login-sub">Espai privat ┬À acc├®s restringit</p>
+      <form id="login-form">
+        <input id="login-input" type="password" placeholder="Contrasenya" autocomplete="current-password" aria-label="Contrasenya">
+        <button type="submit">Entra</button>
+        <p id="login-error" class="login-error" hidden="">Contrasenya incorrecta. Torna-ho a provar.</p>
+      </form>
+      <p class="login-foot">For├ºa Bar├ºa ┬À M├®s que un club</p>
+    </div>
+  </div>
+
+  <!-- ===== SALUTACI├ô ===== -->
+  <div id="welcome-toast" class="welcome-toast" hidden="">
+    <img class="welcome-crest" src="crest.svg" alt="">
+    <div class="welcome-text">
+      <strong id="welcome-line1">Bona tarda, Titole!</strong>
+      <span id="welcome-line2">Visca el Bar├ºa i visca Catalunya!</span>
+    </div>
+  </div>
+
+  <!-- ===== APP ===== -->
+  <div id="app" class="app">
+
+    <header class="site-header">
+      <div class="senyera-bar"></div>
+      <div class="header-inner">
+        <button class="brand" id="brand-home" title="Inicio">
+          <img class="crest-img" src="crest.svg" alt="">
+          <span class="brand-text">
+            <span id="brand-title" class="brand-title">El Rac├│ d'en Titole</span>
+            <span id="brand-sub" class="brand-sub">Tota l'actualitat del FC Barcelona i el seu entorn</span>
+          </span>
+        </button>
+
+        <div class="header-actions">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">Ôîò</span>
+            <input id="search-input" type="search" placeholder="CercaÔÇª" aria-label="Cerca">
+          </div>
+          <button id="theme-btn" class="icon-btn" title="Mode clar/fosc" aria-label="Tema">Ôÿ¥</button>
+          <button id="refresh-btn" class="icon-btn" title="Actualitza" aria-label="Actualitza">Ôƒ│</button>
+          <button id="logout-btn" class="icon-btn" title="Surt" aria-label="Surt" hidden="">ÔÄï</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Cinta d'├║ltima hora -->
+    <div id="ticker" class="ticker">
+      <span class="ticker-label">├Ültima hora</span>
+      <div class="ticker-viewport"><div class="ticker-track" id="ticker-track" style="animation-duration: 70s;"><a class="ticker-item" href="https://www.ara.cat/societat/barcelona/barcelona-reobrira-public-dels-tresors-modernistes-passeig-gracia_1_5780744.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>Barcelona reobrir├á al p├║blic un dels tresors modernistes del passeig de Gr├ácia</a><a class="ticker-item" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199690/espana-lamine-pocas-favoritas-nombre-propio-blanc.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>"Espa├▒a, con Lamine", una de las pocas favoritas con nombre propio para Blanc</a><a class="ticker-item" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199645/alex-baena-julian-alvarez-sueno-le-diria-persiga.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>├ülex Baena: "Si Juli├ín ├ülvarez tiene un sue├▒o, le dir├¡a que lo persiga"</a><a class="ticker-item" href="https://www.lavanguardia.com/deportes/futbol/mundial-2026/20260626/11576072/claves-tacticas-espana-uruguay.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>Tres pases cortos y ruptura y el acompa├▒ante de Lamine, las claves de Espa├▒a ante Uruguay</a><a class="ticker-item" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199588/bogarde-destripa-defensa-han-relacionado-barca-posicionalmente-malo.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>Bogarde destripa a un defensa que han relacionado con el Bar├ºa: "Posicionalmente es muy malo"</a><a class="ticker-item" href="https://www.marca.com/futbol/barcelona/2026/06/26/barca-empieza-descongestionar-porteria.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>El Bar├ºa empieza a descongestionar la porter├¡a</a><a class="ticker-item" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199565/forlan-araujo-estando-gran-equipo-barca-valor.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>Forl├ín: "Lo de Araujo, estando en un gran equipo como el Bar├ºa, tiene valor"</a><a class="ticker-item" href="https://www.marca.com/tiramillas/television/2026/06/26/lluis-carrasco-analiza-etapas-duelo-atletico-caso-julian-alvarez-aceptaran-video.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>Llu├¡s Carrasco analiza las etapas del "duelo" del Atl├®tico por el 'caso Juli├ín Alvarez': "Aceptar├ín"</a><a class="ticker-item" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199557/admiracion-pedri-julian-alvarez-mutua.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>La admiraci├│n de Pedri hacia Juli├ín ├ülvarez es mutua</a><a class="ticker-item" href="https://www.marca.com/futbol/atletico/2026/06/26/atletico-vestir-luto-julian-alvarez-todavia.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>"El Atl├®tico se tiene que vestir de luto por Juli├ín Alvarez y todav├¡a no lo sabe"</a><a class="ticker-item" href="https://www.ara.cat/esports/barca/possible-traicio-raphinha-pare-li-hauria-pispat-diners_1_5780502.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>Possible tra├»ci├│ a Raphinha: el seu pare li hauria pispat molts diners</a><a class="ticker-item" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199479/alexia-claves-london-no-dos-ofertones.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>Alexia: las claves de ir al London y el 'no' a un ofert├│n</a><a class="ticker-item" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199480/menosprecio-fieles-montjuic-asiento-camp-nou.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>Menosprecio a los fieles en Montju├»c sin asiento en el Camp Nou</a><a class="ticker-item" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199386/barca-activa-operacion-salida.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>El Bar├ºa activa la operaci├│n salida</a><a class="ticker-item" href="https://www.ara.cat/societat/barcelona/barcelona-reobrira-public-dels-tresors-modernistes-passeig-gracia_1_5780744.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>Barcelona reobrir├á al p├║blic un dels tresors modernistes del passeig de Gr├ácia</a><a class="ticker-item" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199690/espana-lamine-pocas-favoritas-nombre-propio-blanc.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>"Espa├▒a, con Lamine", una de las pocas favoritas con nombre propio para Blanc</a><a class="ticker-item" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199645/alex-baena-julian-alvarez-sueno-le-diria-persiga.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>├ülex Baena: "Si Juli├ín ├ülvarez tiene un sue├▒o, le dir├¡a que lo persiga"</a><a class="ticker-item" href="https://www.lavanguardia.com/deportes/futbol/mundial-2026/20260626/11576072/claves-tacticas-espana-uruguay.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>Tres pases cortos y ruptura y el acompa├▒ante de Lamine, las claves de Espa├▒a ante Uruguay</a><a class="ticker-item" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199588/bogarde-destripa-defensa-han-relacionado-barca-posicionalmente-malo.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>Bogarde destripa a un defensa que han relacionado con el Bar├ºa: "Posicionalmente es muy malo"</a><a class="ticker-item" href="https://www.marca.com/futbol/barcelona/2026/06/26/barca-empieza-descongestionar-porteria.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>El Bar├ºa empieza a descongestionar la porter├¡a</a><a class="ticker-item" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199565/forlan-araujo-estando-gran-equipo-barca-valor.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>Forl├ín: "Lo de Araujo, estando en un gran equipo como el Bar├ºa, tiene valor"</a><a class="ticker-item" href="https://www.marca.com/tiramillas/television/2026/06/26/lluis-carrasco-analiza-etapas-duelo-atletico-caso-julian-alvarez-aceptaran-video.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>Llu├¡s Carrasco analiza las etapas del "duelo" del Atl├®tico por el 'caso Juli├ín Alvarez': "Aceptar├ín"</a><a class="ticker-item" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199557/admiracion-pedri-julian-alvarez-mutua.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>La admiraci├│n de Pedri hacia Juli├ín ├ülvarez es mutua</a><a class="ticker-item" href="https://www.marca.com/futbol/atletico/2026/06/26/atletico-vestir-luto-julian-alvarez-todavia.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>"El Atl├®tico se tiene que vestir de luto por Juli├ín Alvarez y todav├¡a no lo sabe"</a><a class="ticker-item" href="https://www.ara.cat/esports/barca/possible-traicio-raphinha-pare-li-hauria-pispat-diners_1_5780502.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>Possible tra├»ci├│ a Raphinha: el seu pare li hauria pispat molts diners</a><a class="ticker-item" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199479/alexia-claves-london-no-dos-ofertones.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>Alexia: las claves de ir al London y el 'no' a un ofert├│n</a><a class="ticker-item" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199480/menosprecio-fieles-montjuic-asiento-camp-nou.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>Menosprecio a los fieles en Montju├»c sin asiento en el Camp Nou</a><a class="ticker-item" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199386/barca-activa-operacion-salida.html" target="_blank" rel="noopener noreferrer"><span class="ticker-dot">ÔùÅ</span>El Bar├ºa activa la operaci├│n salida</a></div></div>
+    </div>
+
+    <div class="layout">
+    <aside class="sidebar">
+      <div id="match-widget" class="match-widget"><div class="mw-head"><span class="mw-icon">ÔÜ¢</span>Partits</div><div class="mw-sec mw-last">
+        <span class="mw-tag">├Ültim resultat</span>
+        <div class="mw-teams">Bar├ºa <strong class="mw-score">3<span class="mw-vs"> ÔÇô </span>1</strong> Real Betis</div>
+        <div class="mw-meta">Spanish La Liga ┬À 17 de maig</div>
+      </div><div class="mw-note">Sense partits programats ┬À pretemporada</div></div>
+      <nav class="shelves-nav" id="shelves-nav" aria-label="Seccions"><button class="shelf-chip active" data-id="portada"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"></path><path d="M5.5 10v9.5h13V10"></path></svg><span>Portada</span></button><button class="shelf-chip" data-id="mundial"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17"></path><path d="M12 3.5c2.4 2.3 2.4 14.7 0 17M12 3.5c-2.4 2.3-2.4 14.7 0 17"></path></svg><span>Mundial</span></button><button class="shelf-chip" data-id="club"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17"></path><path d="M5 20.5V10m4 10.5V10m6 10.5V10m4 10.5V10"></path><path d="M3.5 10 12 4.5 20.5 10z"></path></svg><span>Club i instituci├│</span></button><span class="nav-divider">Primer equip</span><button class="shelf-chip" data-id="fichajes"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3.2-3.2"></path><path d="M20 16H7l3.2 3.2"></path></svg><span>Fitxatges</span></button><button class="shelf-chip" data-id="laliga"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5h10v3a5 5 0 0 1-10 0z"></path><path d="M7 6H4.5a2.5 2.5 0 0 0 3 3.8M17 6h2.5a2.5 2.5 0 0 1-3 3.8"></path><path d="M12 12.5v3"></path><path d="M8.5 19.5h7M9.5 16.5h5v3h-5z"></path></svg><span>LaLiga</span></button><button class="shelf-chip" data-id="champions"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.5 6 .7-4.4 4.1 1.1 5.9L12 16.8 6.7 19.7l1.1-5.9L3.4 9.7l6-.7z"></path></svg><span>Champions</span></button><button class="shelf-chip" data-id="plantilla"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5 6 6 3.5 9l2.5 1.6L7 9.5v10h10v-10l1 1.1L20.5 9 18 6l-3-1.5a3 3 0 0 1-6 0z"></path></svg><span>Plantilla</span></button><button class="shelf-chip" data-id="flick"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4.5" width="12" height="16" rx="2"></rect><rect x="9" y="3" width="6" height="3.2" rx="1"></rect><path d="M9 11h6M9 14.5h4"></path></svg><span>Hansi Flick</span></button><button class="shelf-chip" data-id="leyendas"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.5" r="5"></circle><path d="M9 10 6.5 3.5M15 10l2.5-6.5"></path><path d="M12 12.7v3.6M10.4 14.5h3.2"></path></svg><span>Llegendes</span></button><span class="nav-divider">Seccions del club</span><button class="shelf-chip" data-id="femeni"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="5"></circle><path d="M12 13.5v7M9 18h6"></path></svg><span>Femen├¡</span></button><button class="shelf-chip" data-id="basquet"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.6 12h16.8M12 3.5v17"></path><path d="M5.5 6c3.5 2.6 9.5 2.6 13 0M5.5 18c3.5-2.6 9.5-2.6 13 0"></path></svg><span>B├ásquet</span></button><button class="shelf-chip" data-id="esports"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="9" r="3.3"></circle><circle cx="16.5" cy="9" r="3.3"></circle><circle cx="12" cy="15.5" r="3.3"></circle></svg><span>Altres esports</span></button><button class="shelf-chip" data-id="masia"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"></path><path d="M6 10.5v9h12v-9"></path><path d="M10 19.5v-5h4v5"></path></svg><span>La Masia</span></button><span class="nav-divider">M├®s</span><button class="shelf-chip" data-id="__chiri"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M10.5 9.2 15 12l-4.5 2.8z"></path></svg><span>El Chiringuito</span></button><button class="shelf-chip" data-id="__radio"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8.5" width="18" height="11.5" rx="2.5"></rect><circle cx="8" cy="14.5" r="3"></circle><path d="M16 4.5 9 8"></path><circle cx="16.5" cy="12.5" r="1"></circle></svg><span>R├ádio</span></button><button class="shelf-chip" data-id="__voces"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v9.5H9.5L5 19v-3.5H4z"></path><path d="M8 9h8M8 12h5"></path></svg><span>Veus</span></button><button class="shelf-chip" data-id="__favs"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3.8 14.5 3.8 9A4 4 0 0 1 12 7a4 4 0 0 1 8.2 2c0 5.5-8.2 11.5-8.2 11.5z"></path></svg><span>Desades</span></button></nav>
+    </aside>
+
+    <main class="content">
+      <div class="content-head">
+        <h2 id="section-title">Portada</h2>
+        <span id="status-line" class="status-line">203 not├¡cies ┬À actualitzat ara mateix</span>
+      </div>
+
+      <!-- Vista de noticias -->
+      <div id="news-view">
+        <div id="source-filter" class="source-filter">
+      <span class="src-filter-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17"></path><path d="M5 20.5V10m4 10.5V10m6 10.5V10m4 10.5V10"></path><path d="M3.5 10 12 4.5 20.5 10z"></path></svg></span>
+      <span class="src-select-wrap">
+        <select id="src-select" class="src-select" aria-label="Filtra per diari"><option value="">Tots els diaris ┬À 203</option><option value="Mundo Deportivo">Mundo Deportivo ┬À 100</option><option value="Marca">Marca ┬À 52</option><option value="SPORT">SPORT ┬À 17</option><option value="Diari ARA">Diari ARA ┬À 13</option><option value="La Vanguardia">La Vanguardia ┬À 13</option><option value="El Peri├│dico">El Peri├│dico ┬À 8</option></select>
+        <span class="src-caret" aria-hidden="true">Ôû¥</span>
+      </span></div>
+        <div id="hero" class="hero"><article class="card hero-card">
+      <a class="card-link" href="https://www.ara.cat/societat/barcelona/barcelona-reobrira-public-dels-tresors-modernistes-passeig-gracia_1_5780744.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-media big"><img class="card-photo" src="https://static1.ara.cat/clip/83243119-36b9-4595-a768-7f7a7cb842d3_source-aspect-ratio_default_0.jpg" alt="" loading="lazy" onerror="this.closest('.card-media').classList.add('noimg');this.remove();"><div class="noimg-fill"><img class="ni-crest" src="crest.svg" alt=""><span class="ni-source">Diari ARA</span></div><span class="src-chip"><img class="src-favi" src="https://www.google.com/s2/favicons?sz=64&amp;domain=ara.cat" alt="" onerror="this.style.display='none'">Diari ARA</span></div>
+        <div class="card-body">
+          <span class="hero-tag">Destacat</span>
+          <h3 class="card-title">Barcelona reobrir├á al p├║blic un dels tresors modernistes del passeig de Gr├ácia</h3>
+          <p class="card-snippet">Un dels tresors modernistes del passeig de Gr├ácia tornar├á a obrir al p├║blic. El ple de l'Ajuntament de Barcelona ha donat llum verda aquest divendres al pla especial integral per al desenvolupament dels usos de la Casa Lle├│ Morera, que pÔÇª</p>
+          <div class="card-meta">
+            <span class="time">fa 31 min</span>
+            <span class="read">Llegeix la not├¡cia <span aria-hidden="true">ÔåÆ</span></span>
+          </div>
+        </div>
+      </a>
+      <button class="fav-btn " title="Desa" aria-label="Desa">Ôÿå</button></article></div>
+        <div id="grid" class="grid" aria-live="polite"><article class="card" style="animation-delay: 0ms;">
+      <a class="card-link" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199690/espana-lamine-pocas-favoritas-nombre-propio-blanc.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-media"><img class="card-photo" src="https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/06/21/6a3825ace10db.jpeg" alt="" loading="lazy" onerror="this.closest('.card-media').classList.add('noimg');this.remove();"><div class="noimg-fill"><img class="ni-crest" src="crest.svg" alt=""><span class="ni-source">Mundo Deportivo</span></div><span class="src-chip"><img class="src-favi" src="https://www.google.com/s2/favicons?sz=64&amp;domain=mundodeportivo.com" alt="" onerror="this.style.display='none'">Mundo Deportivo</span></div>
+        <div class="card-body">
+          <h3 class="card-title">"Espa├▒a, con Lamine", una de las pocas favoritas con nombre propio para Blanc</h3>
+          <p class="card-snippet">Lamine Yamal es, a sus 18 a├▒os, una de las estrellas de este Mundial con la exclusiv├¡sima capacidad de poner nombre propio a las selecciones favoritas. Laurent Blanc, ex defensa del FC Barcelona en la temporada 1996-97, campe├│n del mundoÔÇª</p>
+          <div class="card-meta">
+            <span class="time">fa 1 h</span>
+            <span class="read">Llegeix <span aria-hidden="true">ÔåÆ</span></span>
+          </div>
+        </div>
+      </a>
+      <button class="fav-btn " title="Desa" aria-label="Desa">Ôÿå</button></article><article class="card" style="animation-delay: 18ms;">
+      <a class="card-link" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199645/alex-baena-julian-alvarez-sueno-le-diria-persiga.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-media"><img class="card-photo" src="https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2025/11/26/692768bdc1576.jpeg" alt="" loading="lazy" onerror="this.closest('.card-media').classList.add('noimg');this.remove();"><div class="noimg-fill"><img class="ni-crest" src="crest.svg" alt=""><span class="ni-source">Mundo Deportivo</span></div><span class="src-chip"><img class="src-favi" src="https://www.google.com/s2/favicons?sz=64&amp;domain=mundodeportivo.com" alt="" onerror="this.style.display='none'">Mundo Deportivo</span></div>
+        <div class="card-body">
+          <h3 class="card-title">├ülex Baena: "Si Juli├ín ├ülvarez tiene un sue├▒o, le dir├¡a que lo persiga"</h3>
+          <p class="card-snippet">Juli├ín ├ülvarez est├í siendo uno de los nombres propios del mercado de verano 2026, especialmente desde que hace unos d├¡as el delantero internacional argentino del Atl├®tico de Madrid pidi├│ a su club "una transferencia" con la pretensi├│n deÔÇª</p>
+          <div class="card-meta">
+            <span class="time">fa 2 h</span>
+            <span class="read">Llegeix <span aria-hidden="true">ÔåÆ</span></span>
+          </div>
+        </div>
+      </a>
+      <button class="fav-btn " title="Desa" aria-label="Desa">Ôÿå</button></article><article class="card" style="animation-delay: 36ms;">
+      <a class="card-link" href="https://www.lavanguardia.com/deportes/futbol/mundial-2026/20260626/11576072/claves-tacticas-espana-uruguay.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-media"><img class="card-photo" src="https://www.lavanguardia.com/files/og_thumbnail/files/fp/uploads/2026/06/26/6a3e4ddcd18a0.r_d.1360-680-0.jpeg" alt="" loading="lazy" onerror="this.closest('.card-media').classList.add('noimg');this.remove();"><div class="noimg-fill"><img class="ni-crest" src="crest.svg" alt=""><span class="ni-source">La Vanguardia</span></div><span class="src-chip"><img class="src-favi" src="https://www.google.com/s2/favicons?sz=64&amp;domain=lavanguardia.com" alt="" onerror="this.style.display='none'">La Vanguardia</span></div>
+        <div class="card-body">
+          <h3 class="card-title">Tres pases cortos y ruptura y el acompa├▒ante de Lamine, las claves de Espa├▒a ante Uruguay</h3>
+          <p class="card-snippet">La presencia de Olmo mejora a Rodri y a Oyarzabal y su qu├¡mica con Lamie es evidente</p>
+          <div class="card-meta">
+            <span class="time">fa 2 h</span>
+            <span class="read">Llegeix <span aria-hidden="true">ÔåÆ</span></span>
+          </div>
+        </div>
+      </a>
+      <button class="fav-btn " title="Desa" aria-label="Desa">Ôÿå</button></article><article class="card" style="animation-delay: 54ms;">
+      <a class="card-link" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199588/bogarde-destripa-defensa-han-relacionado-barca-posicionalmente-malo.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-media"><img class="card-photo" src="https://imagenes2.mundodeportivo.com/files/og_thumbnail/files/fp/uploads/2026/06/14/6a2f1bfbd317e.r_d.2691-865-0.jpeg" alt="" loading="lazy" onerror="this.closest('.card-media').classList.add('noimg');this.remove();"><div class="noimg-fill"><img class="ni-crest" src="crest.svg" alt=""><span class="ni-source">Mundo Deportivo</span></div><span class="src-chip"><img class="src-favi" src="https://www.google.com/s2/favicons?sz=64&amp;domain=mundodeportivo.com" alt="" onerror="this.style.display='none'">Mundo Deportivo</span></div>
+        <div class="card-body">
+          <h3 class="card-title">Bogarde destripa a un defensa que han relacionado con el Bar├ºa: "Posicionalmente es muy malo"</h3>
+          <p class="card-snippet">El mercado de verano 2026 tiene a├║n m├ís de dos meses por delante pero hace ya muchas semanas que circulan nombres, unos con mayor fundamento y otros con menos. Hace pocos d├¡as Sky Sports sugiri├│ que las dificultades del Tottenham en la rÔÇª</p>
+          <div class="card-meta">
+            <span class="time">fa 3 h</span>
+            <span class="read">Llegeix <span aria-hidden="true">ÔåÆ</span></span>
+          </div>
+        </div>
+      </a>
+      <button class="fav-btn " title="Desa" aria-label="Desa">Ôÿå</button></article><article class="card" style="animation-delay: 72ms;">
+      <a class="card-link" href="https://www.marca.com/futbol/barcelona/2026/06/26/barca-empieza-descongestionar-porteria.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-media"><img class="card-photo" src="https://objetos-xlk.estaticos-marca.com/files/og_thumbnail/uploads/2026/06/26/6a3e40fe52f69.jpeg" alt="" loading="lazy" onerror="this.closest('.card-media').classList.add('noimg');this.remove();"><div class="noimg-fill"><img class="ni-crest" src="crest.svg" alt=""><span class="ni-source">Marca</span></div><span class="src-chip"><img class="src-favi" src="https://www.google.com/s2/favicons?sz=64&amp;domain=marca.com" alt="" onerror="this.style.display='none'">Marca</span></div>
+        <div class="card-body">
+          <h3 class="card-title">El Bar├ºa empieza a descongestionar la porter├¡a</h3>
+          <p class="card-snippet">I├▒aki Pe├▒a y Astralaga no siguen en la entidad y el Ajax se interesa por Ter Stegen</p>
+          <div class="card-meta">
+            <span class="time">fa 3 h</span>
+            <span class="read">Llegeix <span aria-hidden="true">ÔåÆ</span></span>
+          </div>
+        </div>
+      </a>
+      <button class="fav-btn " title="Desa" aria-label="Desa">Ôÿå</button></article><article class="card" style="animation-delay: 90ms;">
+      <a class="card-link" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199565/forlan-araujo-estando-gran-equipo-barca-valor.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-media"><img class="card-photo" src="https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/06/26/6a3e3382aa304.jpeg" alt="" loading="lazy" onerror="this.closest('.card-media').classList.add('noimg');this.remove();"><div class="noimg-fill"><img class="ni-crest" src="crest.svg" alt=""><span class="ni-source">Mundo Deportivo</span></div><span class="src-chip"><img class="src-favi" src="https://www.google.com/s2/favicons?sz=64&amp;domain=mundodeportivo.com" alt="" onerror="this.style.display='none'">Mundo Deportivo</span></div>
+        <div class="card-body">
+          <h3 class="card-title">Forl├ín: "Lo de Araujo, estando en un gran equipo como el Bar├ºa, tiene valor"</h3>
+          <p class="card-snippet">Ronald Araujo est├í en el Mundial concentrado con la selecci├│n de Uruguay, en puertas de un decisivo partido para la bicampeona mundial en el torneo de 2026. El defensa del FC Barcelona, de 27 a├▒os, no ha tenido oportunidad de jugar ni unÔÇª</p>
+          <div class="card-meta">
+            <span class="time">fa 4 h</span>
+            <span class="read">Llegeix <span aria-hidden="true">ÔåÆ</span></span>
+          </div>
+        </div>
+      </a>
+      <button class="fav-btn " title="Desa" aria-label="Desa">Ôÿå</button></article><article class="card" style="animation-delay: 108ms;">
+      <a class="card-link" href="https://www.marca.com/tiramillas/television/2026/06/26/lluis-carrasco-analiza-etapas-duelo-atletico-caso-julian-alvarez-aceptaran-video.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-media"><img class="card-photo" src="https://objetos-xlk.estaticos-marca.com/files/og_thumbnail/uploads/2026/06/26/byAUU1gFYWqTUjMMh.jpeg" alt="" loading="lazy" onerror="this.closest('.card-media').classList.add('noimg');this.remove();"><div class="noimg-fill"><img class="ni-crest" src="crest.svg" alt=""><span class="ni-source">Marca</span></div><span class="src-chip"><img class="src-favi" src="https://www.google.com/s2/favicons?sz=64&amp;domain=marca.com" alt="" onerror="this.style.display='none'">Marca</span></div>
+        <div class="card-body">
+          <h3 class="card-title">Llu├¡s Carrasco analiza las etapas del "duelo" del Atl├®tico por el 'caso Juli├ín Alvarez': "Aceptar├ín"</h3>
+          
+          <div class="card-meta">
+            <span class="time">fa 5 h</span>
+            <span class="read">Llegeix <span aria-hidden="true">ÔåÆ</span></span>
+          </div>
+        </div>
+      </a>
+      <button class="fav-btn " title="Desa" aria-label="Desa">Ôÿå</button></article><article class="card" style="animation-delay: 126ms;">
+      <a class="card-link" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199557/admiracion-pedri-julian-alvarez-mutua.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-media"><img class="card-photo" src="https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/06/23/6a3a4add22e5d.jpeg" alt="" loading="lazy" onerror="this.closest('.card-media').classList.add('noimg');this.remove();"><div class="noimg-fill"><img class="ni-crest" src="crest.svg" alt=""><span class="ni-source">Mundo Deportivo</span></div><span class="src-chip"><img class="src-favi" src="https://www.google.com/s2/favicons?sz=64&amp;domain=mundodeportivo.com" alt="" onerror="this.style.display='none'">Mundo Deportivo</span></div>
+        <div class="card-body">
+          <h3 class="card-title">La admiraci├│n de Pedri hacia Juli├ín ├ülvarez es mutua</h3>
+          <p class="card-snippet">Juli├ín ├ülvarez es uno de los grandes nombres de este mercado de verano 2026 despu├®s de que el delantero internacional argentino del Atl├®tico de Madrid pidiera p├║blicamente a su club que le transfiera. El FC Barcelona es el club que le tiÔÇª</p>
+          <div class="card-meta">
+            <span class="time">fa 5 h</span>
+            <span class="read">Llegeix <span aria-hidden="true">ÔåÆ</span></span>
+          </div>
+        </div>
+      </a>
+      <button class="fav-btn " title="Desa" aria-label="Desa">Ôÿå</button></article><article class="card" style="animation-delay: 144ms;">
+      <a class="card-link" href="https://www.marca.com/futbol/atletico/2026/06/26/atletico-vestir-luto-julian-alvarez-todavia.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-media"><img class="card-photo" src="https://objetos-xlk.estaticos-marca.com/files/og_thumbnail/uploads/2026/06/26/byAUU1gFYWqTUjMMh.jpeg" alt="" loading="lazy" onerror="this.closest('.card-media').classList.add('noimg');this.remove();"><div class="noimg-fill"><img class="ni-crest" src="crest.svg" alt=""><span class="ni-source">Marca</span></div><span class="src-chip"><img class="src-favi" src="https://www.google.com/s2/favicons?sz=64&amp;domain=marca.com" alt="" onerror="this.style.display='none'">Marca</span></div>
+        <div class="card-body">
+          <h3 class="card-title">"El Atl├®tico se tiene que vestir de luto por Juli├ín Alvarez y todav├¡a no lo sabe"</h3>
+          <p class="card-snippet">Llu├¡s Carrasco analiza las etapas del "duelo" del Atl├®tico por el 'caso Juli├ín Alvarez': "Habr├í negociaci├│n y aceptar├ín"</p>
+          <div class="card-meta">
+            <span class="time">fa 6 h</span>
+            <span class="read">Llegeix <span aria-hidden="true">ÔåÆ</span></span>
+          </div>
+        </div>
+      </a>
+      <button class="fav-btn " title="Desa" aria-label="Desa">Ôÿå</button></article><article class="card" style="animation-delay: 162ms;">
+      <a class="card-link" href="https://www.ara.cat/esports/barca/possible-traicio-raphinha-pare-li-hauria-pispat-diners_1_5780502.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-media"><img class="card-photo" src="https://static1.ara.cat/clip/b23b9330-0508-4cbf-848e-d1df5973679d_source-aspect-ratio_default_0_x1455y535.jpg" alt="" loading="lazy" onerror="this.closest('.card-media').classList.add('noimg');this.remove();"><div class="noimg-fill"><img class="ni-crest" src="crest.svg" alt=""><span class="ni-source">Diari ARA</span></div><span class="src-chip"><img class="src-favi" src="https://www.google.com/s2/favicons?sz=64&amp;domain=ara.cat" alt="" onerror="this.style.display='none'">Diari ARA</span></div>
+        <div class="card-body">
+          <h3 class="card-title">Possible tra├»ci├│ a Raphinha: el seu pare li hauria pispat molts diners</h3>
+          <p class="card-snippet">El futbolista brasiler Raphinha viu dies estranys. El blaugrana, que arribava al Mundial per ser titular per├▓ es va lesionar durant el segon partit, ha vist com diferents informacions period├¡stiques publicades al Brasil apunten a un greuÔÇª</p>
+          <div class="card-meta">
+            <span class="time">fa 7 h</span>
+            <span class="read">Llegeix <span aria-hidden="true">ÔåÆ</span></span>
+          </div>
+        </div>
+      </a>
+      <button class="fav-btn " title="Desa" aria-label="Desa">Ôÿå</button></article><article class="card" style="animation-delay: 180ms;">
+      <a class="card-link" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199479/alexia-claves-london-no-dos-ofertones.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-media"><img class="card-photo" src="https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/05/27/6a1762589248d.jpeg" alt="" loading="lazy" onerror="this.closest('.card-media').classList.add('noimg');this.remove();"><div class="noimg-fill"><img class="ni-crest" src="crest.svg" alt=""><span class="ni-source">Mundo Deportivo</span></div><span class="src-chip"><img class="src-favi" src="https://www.google.com/s2/favicons?sz=64&amp;domain=mundodeportivo.com" alt="" onerror="this.style.display='none'">Mundo Deportivo</span></div>
+        <div class="card-body">
+          <h3 class="card-title">Alexia: las claves de ir al London y el 'no' a un ofert├│n</h3>
+          <p class="card-snippet">Alexia Putellas ha tomado la decisi├│n de fichar por el London City Lionesses. La ex centrocampista del FC Barcelona ha barajado hasta el ├║ltimo momento varias ofertas, algunas muy a tener en cuenta, pero se ha decantado finalmente por elÔÇª</p>
+          <div class="card-meta">
+            <span class="time">fa 7 h</span>
+            <span class="read">Llegeix <span aria-hidden="true">ÔåÆ</span></span>
+          </div>
+        </div>
+      </a>
+      <button class="fav-btn " title="Desa" aria-label="Desa">Ôÿå</button></article><article class="card" style="animation-delay: 198ms;">
+      <a class="card-link" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199480/menosprecio-fieles-montjuic-asiento-camp-nou.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-media"><img class="card-photo" src="https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/05/04/69f8bd8e1bb0f.jpeg" alt="" loading="lazy" onerror="this.closest('.card-media').classList.add('noimg');this.remove();"><div class="noimg-fill"><img class="ni-crest" src="crest.svg" alt=""><span class="ni-source">Mundo Deportivo</span></div><span class="src-chip"><img class="src-favi" src="https://www.google.com/s2/favicons?sz=64&amp;domain=mundodeportivo.com" alt="" onerror="this.style.display='none'">Mundo Deportivo</span></div>
+        <div class="card-body">
+          <h3 class="card-title">Menosprecio a los fieles en Montju├»c sin asiento en el Camp Nou</h3>
+          <p class="card-snippet">Como ya han pasado las elecciones, el socio vuelve a no contar para nada. Para muestra, el bot├│n de ayer. Era el d├¡a que el Bar├ºa decidi├│ poner a la venta los pases de temporada. Lo hizo sin publicitarlo, a hurtadillas. Pasadas las 9h deÔÇª</p>
+          <div class="card-meta">
+            <span class="time">fa 8 h</span>
+            <span class="read">Llegeix <span aria-hidden="true">ÔåÆ</span></span>
+          </div>
+        </div>
+      </a>
+      <button class="fav-btn " title="Desa" aria-label="Desa">Ôÿå</button></article><article class="card" style="animation-delay: 216ms;">
+      <a class="card-link" href="https://www.marca.com/futbol/atletico/2026/06/26/luis-suarez-habla-sobre-julian-encajar-enseguida-barcelona.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-media"><img class="card-photo" src="https://objetos-xlk.estaticos-marca.com/files/og_thumbnail/uploads/2026/06/26/6a3dc911ed460.jpeg" alt="" loading="lazy" onerror="this.closest('.card-media').classList.add('noimg');this.remove();"><div class="noimg-fill"><img class="ni-crest" src="crest.svg" alt=""><span class="ni-source">Marca</span></div><span class="src-chip"><img class="src-favi" src="https://www.google.com/s2/favicons?sz=64&amp;domain=marca.com" alt="" onerror="this.style.display='none'">Marca</span></div>
+        <div class="card-body">
+          <h3 class="card-title">Luis Su├írez habla sobre Juli├ín: "Va a encajar enseguida en el Barcelona"</h3>
+          <p class="card-snippet">El exdelantero de Barcelona y Atl├®tico ha concedido una entrevista a Mundo Deportivo, donde ha repasado la actualidad del conjunto azulgrana y los rumores sobre Juli├ín Alvarez</p>
+          <div class="card-meta">
+            <span class="time">fa 12 h</span>
+            <span class="read">Llegeix <span aria-hidden="true">ÔåÆ</span></span>
+          </div>
+        </div>
+      </a>
+      <button class="fav-btn " title="Desa" aria-label="Desa">Ôÿå</button></article><article class="card" style="animation-delay: 234ms;">
+      <a class="card-link" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199386/barca-activa-operacion-salida.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-media"><img class="card-photo" src="https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/06/25/6a3d5c9d1aadc.jpeg" alt="" loading="lazy" onerror="this.closest('.card-media').classList.add('noimg');this.remove();"><div class="noimg-fill"><img class="ni-crest" src="crest.svg" alt=""><span class="ni-source">Mundo Deportivo</span></div><span class="src-chip"><img class="src-favi" src="https://www.google.com/s2/favicons?sz=64&amp;domain=mundodeportivo.com" alt="" onerror="this.style.display='none'">Mundo Deportivo</span></div>
+        <div class="card-body">
+          <h3 class="card-title">El Bar├ºa activa la operaci├│n salida</h3>
+          <p class="card-snippet">El FC Barcelona activa una operaci├│n salida en su plantilla, con la cercana fecha de 30 de junio como primer objetivo por la repercusi├│n positiva que tendr├í en su balance econ├│mico, que al cierre del ejercicio ya asume que arrojar├í benefÔÇª</p>
+          <div class="card-meta">
+            <span class="time">fa 8 h</span>
+            <span class="read">Llegeix <span aria-hidden="true">ÔåÆ</span></span>
+          </div>
+        </div>
+      </a>
+      <button class="fav-btn " title="Desa" aria-label="Desa">Ôÿå</button></article><article class="card" style="animation-delay: 252ms;">
+      <a class="card-link" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199470/c-manda-palau.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-media"><img class="card-photo" src="https://imagenes2.mundodeportivo.com/files/og_thumbnail/images/default.jpg" alt="" loading="lazy" onerror="this.closest('.card-media').classList.add('noimg');this.remove();"><div class="noimg-fill"><img class="ni-crest" src="crest.svg" alt=""><span class="ni-source">Mundo Deportivo</span></div><span class="src-chip"><img class="src-favi" src="https://www.google.com/s2/favicons?sz=64&amp;domain=mundodeportivo.com" alt="" onerror="this.style.display='none'">Mundo Deportivo</span></div>
+        <div class="card-body">
+          <h3 class="card-title">┬┐Pero qui├®n c... manda en el Palau?</h3>
+          <p class="card-snippet">El directivo Cubells dej├│ el baloncesto en el momento m├ís bajo del Bar├ºa desde los a├▒os 70. Xavi Pascual, al que enga├▒aron con promesas de proyecto y fichajes que no se cumplieron, anunci├│ con la liga en juego que dejar├¡a el club y que pÔÇª</p>
+          <div class="card-meta">
+            <span class="time">fa 8 h</span>
+            <span class="read">Llegeix <span aria-hidden="true">ÔåÆ</span></span>
+          </div>
+        </div>
+      </a>
+      <button class="fav-btn " title="Desa" aria-label="Desa">Ôÿå</button></article><article class="card" style="animation-delay: 270ms;">
+      <a class="card-link" href="https://www.lavanguardia.com/deportes/futbol/20260625/11575453/barca-campeon-liga-futbol-sala-el-pozo-murcia.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-media"><img class="card-photo" src="https://www.lavanguardia.com/files/og_thumbnail/uploads/2026/06/25/6a3d84a10aaf2.jpeg" alt="" loading="lazy" onerror="this.closest('.card-media').classList.add('noimg');this.remove();"><div class="noimg-fill"><img class="ni-crest" src="crest.svg" alt=""><span class="ni-source">La Vanguardia</span></div><span class="src-chip"><img class="src-favi" src="https://www.google.com/s2/favicons?sz=64&amp;domain=lavanguardia.com" alt="" onerror="this.style.display='none'">La Vanguardia</span></div>
+        <div class="card-body">
+          <h3 class="card-title">El Bar├ºa conquista su octavo t├¡tulo de Liga en Murcia</h3>
+          <p class="card-snippet">Los de Javi Rodr├¡guez gana en la pr├│rroga a El Pozo a domicilio en el cuarto partido (4-6)</p>
+          <div class="card-meta">
+            <span class="time">fa 17 h</span>
+            <span class="read">Llegeix <span aria-hidden="true">ÔåÆ</span></span>
+          </div>
+        </div>
+      </a>
+      <button class="fav-btn " title="Desa" aria-label="Desa">Ôÿå</button></article><article class="card" style="animation-delay: 288ms;">
+      <a class="card-link" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199474/tres-verdades-satoransky-ponen-dedo-llaga.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-media"><img class="card-photo" src="https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/06/22/6a3998804bd4f.jpeg" alt="" loading="lazy" onerror="this.closest('.card-media').classList.add('noimg');this.remove();"><div class="noimg-fill"><img class="ni-crest" src="crest.svg" alt=""><span class="ni-source">Mundo Deportivo</span></div><span class="src-chip"><img class="src-favi" src="https://www.google.com/s2/favicons?sz=64&amp;domain=mundodeportivo.com" alt="" onerror="this.style.display='none'">Mundo Deportivo</span></div>
+        <div class="card-body">
+          <h3 class="card-title">Las tres verdades de Satoransky que ponen el dedo en la llaga</h3>
+          <p class="card-snippet">El Bar├ºa de baloncesto ha ganado dos de las ├║ltimas 12 Ligas. En las dos, Jasikevicius era el entrenador. Su salida del club, a los dos d├¡as de ganarle la final al Madrid fue sorprendente como significativa. Era la constataci├│n de que seÔÇª</p>
+          <div class="card-meta">
+            <span class="time">fa 8 h</span>
+            <span class="read">Llegeix <span aria-hidden="true">ÔåÆ</span></span>
+          </div>
+        </div>
+      </a>
+      <button class="fav-btn " title="Desa" aria-label="Desa">Ôÿå</button></article><article class="card" style="animation-delay: 306ms;">
+      <a class="card-link" href="https://www.mundodeportivo.com/futbol/fc-barcelona/barca-goles/20260626/1004198950/estreno-marc-guiu-23-segundos.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-media"><img class="card-photo" src="https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2023/10/23/65359ff2d6a2e.jpeg" alt="" loading="lazy" onerror="this.closest('.card-media').classList.add('noimg');this.remove();"><div class="noimg-fill"><img class="ni-crest" src="crest.svg" alt=""><span class="ni-source">Mundo Deportivo</span></div><span class="src-chip"><img class="src-favi" src="https://www.google.com/s2/favicons?sz=64&amp;domain=mundodeportivo.com" alt="" onerror="this.style.display='none'">Mundo Deportivo</span></div>
+        <div class="card-body">
+          <h3 class="card-title">El estreno de Marc Guiu en 23 segundos</h3>
+          <p class="card-snippet">┬íBravo por el f├║tbol base del Barcelona! Un nuevo hallazgo, llegado directamente desde el juvenil, rubric├│ una necesaria y muy trabajada victoria del Barcelona ante un Athletic combativo. El debutante Marc Guiu, un ÔÇÿnueveÔÇÖ puro, rematadoÔÇª</p>
+          <div class="card-meta">
+            <span class="time">fa 9 h</span>
+            <span class="read">Llegeix <span aria-hidden="true">ÔåÆ</span></span>
+          </div>
+        </div>
+      </a>
+      <button class="fav-btn " title="Desa" aria-label="Desa">Ôÿå</button></article><article class="card" style="animation-delay: 324ms;">
+      <a class="card-link" href="https://news.google.com/rss/articles/CBMikgFBVV95cUxNMUoxRWtsdDhtanZDU3FEWTVzdXZoWEpzYkdMdll2anFWRVVyOXdFNWVISmpNYkwzN3hlWFBFeFRKRDg1a19BbmczUVZuRVZ6SU1LdFZLb1hvNHk2dXVfcjV3VVE2a2NhdWRmWnJTb084bERJZERqTVluMW5hUzdBVWt0aldJeFRxSVlxUDRNWXhnUdIBkgFBVV95cUxObldJUGFCOU54OTNVbTNFNjRkMlcxUkVQZ1BWYnFYU08xMEFpM2E4SlR4N3FRZU9lWmt2TnVUd1RHdm9mWkpENXhKdzk0OHpTOUU0WWlFR0xGQjRhZjlzY0lUTDMzVktlZ0hSeU9rbFNJZkFmWWxueS1oY1BjZG54VjI1Q2xnTGN4djcwVHhvYndFZw?oc=5" target="_blank" rel="noopener noreferrer">
+        <div class="card-media noimg"><div class="noimg-fill"><img class="ni-crest" src="crest.svg" alt=""><span class="ni-source">SPORT</span></div><span class="src-chip"><img class="src-favi" src="https://www.google.com/s2/favicons?sz=64&amp;domain=news.google.com" alt="" onerror="this.style.display='none'">SPORT</span></div>
+        <div class="card-body">
+          <h3 class="card-title">Juan Leach i Cristina P├ámies, nous campions de Catalunya S├¿nior 2026</h3>
+          
+          <div class="card-meta">
+            <span class="time">fa 20 h</span>
+            <span class="read">Llegeix <span aria-hidden="true">ÔåÆ</span></span>
+          </div>
+        </div>
+      </a>
+      <button class="fav-btn " title="Desa" aria-label="Desa">Ôÿå</button></article><article class="card" style="animation-delay: 342ms;">
+      <a class="card-link" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199323/leyenda-messi.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-media"><img class="card-photo" src="https://imagenes2.mundodeportivo.com/files/og_thumbnail/images/default.jpg" alt="" loading="lazy" onerror="this.closest('.card-media').classList.add('noimg');this.remove();"><div class="noimg-fill"><img class="ni-crest" src="crest.svg" alt=""><span class="ni-source">Mundo Deportivo</span></div><span class="src-chip"><img class="src-favi" src="https://www.google.com/s2/favicons?sz=64&amp;domain=mundodeportivo.com" alt="" onerror="this.style.display='none'">Mundo Deportivo</span></div>
+        <div class="card-body">
+          <h3 class="card-title">Leyenda Messi</h3>
+          <p class="card-snippet">Es imposible ver a Messi y no pensar en el Bar├ºa. Es nuestra leyenda absoluta del club y una parte fundamental de una historia muy bonita. Cada vez que marca, se me vienen a la cabeza much├¡simos recuerdos. Tanto es as├¡ que su primer golÔÇª</p>
+          <div class="card-meta">
+            <span class="time">fa 11 h</span>
+            <span class="read">Llegeix <span aria-hidden="true">ÔåÆ</span></span>
+          </div>
+        </div>
+      </a>
+      <button class="fav-btn " title="Desa" aria-label="Desa">Ôÿå</button></article><article class="card" style="animation-delay: 360ms;">
+      <a class="card-link" href="https://www.mundodeportivo.com/futbol/fc-barcelona/20260626/1004199456/luis-suarez-habla-debe-9-barca-preferidos-julian-alvarez-hansi-flick.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-media"><img class="card-photo" src="https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/06/25/6a3d7da607989.jpeg" alt="" loading="lazy" onerror="this.closest('.card-media').classList.add('noimg');this.remove();"><div class="noimg-fill"><img class="ni-crest" src="crest.svg" alt=""><span class="ni-source">Mundo Deportivo</span></div><span class="src-chip"><img class="src-favi" src="https://www.google.com/s2/favicons?sz=64&amp;domain=mundodeportivo.com" alt="" onerror="this.style.display='none'">Mundo Deportivo</span></div>
+        <div class="card-body">
+          <h3 class="card-title">Luis Su├írez habla de c├│mo debe ser el '9' del Bar├ºa, sus preferidos, Juli├ín ├ülvarez y Flick</h3>
+          <p class="card-snippet">Luis Su├írez es uno de los grandes delanteros centro de la historia del Bar├ºa y del f├║tbol. El delantero charr├║a sigue desde Miami la evoluci├│n de su ex equipo, que justo ahora est├í buscando un nueve.</p>
+          <div class="card-meta">
+            <span class="time">fa 14 h</span>
+            <span class="read">Llegeix <span aria-hidden="true">ÔåÆ</span></span>
+          </div>
+        </div>
+      </a>
+      <button class="fav-btn " title="Desa" aria-label="Desa">Ôÿå</button></article></div>
+        <div id="load-more-wrap" class="load-more-wrap">
+          <button id="load-more" class="load-more-btn">Veure m├®s not├¡cies (181)</button>
+        </div>
+      </div>
+
+      <!-- Vista d'El Chiringuito -->
+      <div id="chiri-view" hidden=""></div>
+
+      <!-- Vista de r├ádio -->
+      <div id="radio-view" hidden="">
+        <p class="view-intro">Els programes i podcasts m├®s escoltats per l'afici├│ culer. Prem per escoltar en directe o anar a la web del programa.</p>
+        <div id="radio-grid" class="radio-grid"></div>
+      </div>
+
+      <!-- Vista de veus (X/Twitter) -->
+      <div id="voces-view" hidden="">
+        <p class="view-intro">Periodistes i mitjans de confian├ºa per seguir l'├║ltima hora del Bar├ºa. Tria una veu per veure les seves piulades.</p>
+        <div class="voces-cols">
+          <div id="voces-embed" class="voces-embed"></div>
+          <aside id="voces-list" class="voces-list"></aside>
+        </div>
+      </div>
+
+      <div id="empty" class="empty-state" hidden="">
+      <img class="crest-img" src="crest.svg" alt="" style="width:64px;height:auto;margin:0 auto 14px;opacity:.45;display:block">
+        <p id="empty-text">No hi ha not├¡cies per mostrar.</p>
+        <button id="empty-retry" class="ghost-btn">Torna-ho a provar</button>
+      </div>
+    </main>
+    </div>
+
+    <footer class="site-footer">
+      <span>El Rac├│ d'en Titole ┬À Fet amb orgull culer</span>
+      <span class="dot">┬À</span>
+      <span>Les not├¡cies enllacen als seus mitjans originals</span>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+
+
+</body></html>
